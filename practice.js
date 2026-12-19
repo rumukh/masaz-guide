@@ -233,14 +233,8 @@ const studyArt = (() => {
       ),
     rock: (t) => cradleFigure(t ? 0.5 : 0, t ? 0.94 : 0.06),
     ach: (t) => wrap("heel", grip(t ? 129 : 87, 77, 6, 4) + A(84, 134, 0, 53)),
-    round: (t) =>
-      wrap(
-        "leg",
-        p(82, t ? 55 : 91, 165, 0, "open", 0.77) +
-          p(132, t ? 91 : 55, 3, 1, "open", 0.77) +
-          A(47, 70, t ? -90 : 90, 25) +
-          A(169, 71, t ? 90 : -90, 25),
-      ),
+    twistCalf: (t) => twistSVG(false, !!t),
+    twistThigh: (t) => twistSVG(true, !!t),
     slalom: (t) =>
       wrap(
         "leg",
@@ -356,11 +350,11 @@ const demos = {
   ],
   "dk-z/4": [
     [
-      "round",
-      "Krouživé hnětení",
-      "Кисти смещены",
-      "Обратная фаза",
-      "Кисти лежат поперёк икры, одна чуть ближе к пятке. Встречное движение повторяется: одна рука идёт от себя, вторая к себе. Далее обе меняют направление.",
+      "twistCalf",
+      "Krouživé hnětení · šroub / ohýnek",
+      "Встречное вращение",
+      "Смена направлений",
+      "Одна кисть ближе к пятке, другая — выше по икре. Ладонь и пальцы каждой руки обхватывают мышцу. Дуги показывают поворот кистей вокруг оси голени. Меняй направление, сохраняя обхват. Не поворачивай саму ногу.",
     ],
     [
       "slalom",
@@ -378,6 +372,13 @@ const demos = {
     ],
   ],
   "dk-z/7": [
+    [
+      "twistThigh",
+      "Krouživé hnětení · šroub / ohýnek",
+      "Встречное вращение",
+      "Смена направлений",
+      "Обхвати мышцу ладонями и пальцами обеих рук. Одна кисть ближе к колену, другая — к тазу. Вращай кисти в противоположные стороны и обратно, не поворачивая ногу в суставе.",
+    ],
     [
       "slalom",
       "Finské hnětení · slalom",
@@ -482,7 +483,7 @@ function practice(key, paper = false) {
     return `<div class="practice"><div class="overline">Где менять контакт</div><div class="demo">${paper ? scapulaTriplet() : `<button class="zoom-pair" data-demo="sije/3" data-idx="0" aria-label="Три участка растирания">${scapulaTriplet()}<span>Увеличить ↗</span></button>`}</div></div>`;
   const ds = demos[key];
   if (!ds) return "";
-  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => (d[0] === "rock" ? `<div class="demo cradle-demo">${paper ? `<div class="stamp"><strong>Kolíbka · Колыбелька</strong></div>${phasePair(d)}` : `${cradleStudy()}<button class="zoom-pair cradle-zoom" data-demo="${key}" data-idx="${i}">Сравнить два положения ↗</button>`}<p>${d[4]}</p></div>` : d[0] === "knead" ? `<div class="demo phase-review"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Сравнить две фазы волны">${phasePair(d)}<span>Сравнить фазы ↗</span></button>`}</div>` : `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`)).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
+  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => (d[0].startsWith("twist") ? twistStudy(key, i, d, paper) : d[0] === "rock" ? `<div class="demo cradle-demo">${paper ? `<div class="stamp"><strong>Kolíbka · Колыбелька</strong></div>${phasePair(d)}` : `${cradleStudy()}<button class="zoom-pair cradle-zoom" data-demo="${key}" data-idx="${i}">Сравнить два положения ↗</button>`}<p>${d[4]}</p></div>` : d[0] === "knead" ? `<div class="demo phase-review"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Сравнить две фазы волны">${phasePair(d)}<span>Сравнить фазы ↗</span></button>`}</div>` : `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`)).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
 }
 function studyModal(title, html) {
   const dialog = document.getElementById("study");

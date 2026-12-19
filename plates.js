@@ -284,6 +284,7 @@ const signs = {
   slalom: "M6 18 C62 -2 -9 68 46 49 M40 26 c-8 -16 -17 12 -3 12 c22 0 19 -26 2 -25",
 };
 function icon(key) {
+  if (key === "twist") return twistIcon();
   if (key === "cradle")
     return `<svg viewBox="0 0 174 149" aria-hidden="true"><g transform="translate(87 76) scale(-.238 .238) translate(-468 -297)">${cradleFar}${cradleNear}</g></svg>`;
   if (key === "fist")

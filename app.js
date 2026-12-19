@@ -7,6 +7,8 @@ function rows(s, key, paper = false) {
     `<div class="rows">${s[4]
       .map((a, i) => {
         const [k, cz, ru] = a.split("|");
+        if (k === "twist")
+          return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p>${paper ? "" : '<button class="twist-jump">▷ Показать вращение</button>'}</div></div>`;
         if (key === "sije/3") {
           const part = scapulaSteps[i];
           return `<div class="row scapula-row" style="--tone:${part.color}"><div class="icon">${icon(k)}</div><div><b class="segment-name">${i + 1} · ${part.name}</b><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
@@ -85,7 +87,8 @@ const dict = [
   ],
   ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
   ["žehlička", "«утюжок»: на спине кулак к плечу, раскрытая ладонь обратно"],
-  ["ohýnek", "«огонёк»; у колена и на икре это разные варианты приёма"],
+  ["šroub / ohýnek", "«винт» / «огонёк» на икре и бедре: обхват всей кистью и встречное вращение рук"],
+  ["ohýnek vidlicí", "«огонёк» у колена выполняют «вилкой». Это другой вариант."],
   ["zadělávání těsta", "«замешивание теста»: поколачивание с вибрацией на бедре, колено согнуто"],
   ["tření", "поглаживание"],
   ["úvodní / závěrečné", "начальное / заключительное"],
@@ -147,6 +150,9 @@ function search() {
                     : []),
                   ...(s[4].some((a) => a.startsWith("cradle|"))
                     ? ["колибка", "kolébka", "качательно-круговые движения", "колыбелька"]
+                    : []),
+                  ...(s[4].some((a) => a.startsWith("twist|"))
+                    ? ["огонек", "встречное вращение", "круговое разминание"]
                     : []),
                   s[0],
                   s[1],

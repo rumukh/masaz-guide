@@ -1002,3 +1002,84 @@ body:has(dialog[open]) {
   min-height: 36px;
   margin-top: 4px;
 }
+.twist-motion {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 8px auto 0;
+  overflow: hidden;
+  background: #edf4ec;
+  border-radius: 14px;
+}
+.twist-jump,
+.twist-demo .twist-compare {
+  display: block;
+  font-size: 14px;
+  color: #105550;
+  min-height: 37px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.twist-demo .twist-compare {
+  text-align: center;
+}
+.twist-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.twist-controls button {
+  padding: 8px 10px;
+  min-height: 41px;
+  color: #134d48;
+  border: 1px solid #97b9b2;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.twist-controls button:first-child {
+  background: #135953;
+  color: white;
+}
+.twist-controls button[aria-pressed="true"] {
+  background: #dceee7;
+  border-color: #145a55;
+}
+.twist-caption {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #164d49;
+  font-weight: 600;
+  margin: 8px 0;
+  text-align: center;
+}
+.twist-demo p {
+  margin-top: 0;
+}
+.twist-still {
+  background: #edf4ec;
+}
+@media (max-width: 430px) {
+  .twist-controls button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .twist-caption {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .twist-controls button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .twist-caption {
+    font-size: 12px;
+  }
+}
+@media print {
+  .twist-demo .twist-still {
+    height: 101px;
+  }
+}
