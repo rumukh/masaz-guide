@@ -11,7 +11,7 @@ function rows(s, key, paper = false) {
           const part = scapulaSteps[i];
           return `<div class="row scapula-row" style="--tone:${part.color}"><div class="icon">${icon(k)}</div><div><b class="segment-name">${i + 1} · ${part.name}</b><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
         }
-        return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>${k === "eight" ? eightPanel(paper) : ""}`;
+        return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p>${k === "cradle" && !paper ? '<button class="cradle-jump">▷ Показать «колыбельку»</button>' : ""}</div></div>${k === "eight" ? eightPanel(paper) : ""}`;
       })
       .join("")}</div>` +
     waveLesson(key, paper) +
@@ -79,7 +79,10 @@ const dict = [
   ["dribling", "вибрация плоскостью ладони на животе"],
   ["osmi prsty", "восемью пальцами: одна кисть поверх другой, пальцы чередуются, обе кисти работают вместе"],
   ["osmička / protipohyb", "восьмёрка / встречное движение"],
-  ["kolíbka", "«колыбелька»; у пятки кисти с переплетёнными пальцами покачиваются вместе"],
+  [
+    "kolíbka",
+    "«колыбелька» у ахиллова сухожилия: пальцы сцеплены в замок, обе кисти вместе совершают качательно-круговые движения вдоль сухожилия",
+  ],
   ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
   ["žehlička", "«утюжок»: на спине кулак к плечу, раскрытая ладонь обратно"],
   ["ohýnek", "«огонёк»; у колена и на икре это разные варианты приёма"],
@@ -141,6 +144,9 @@ function search() {
                     : []),
                   ...(s[4].some((a) => a.startsWith("eight|"))
                     ? ["osmi prsty", "восемью пальцами", "восемь пальцев", "8 пальцев"]
+                    : []),
+                  ...(s[4].some((a) => a.startsWith("cradle|"))
+                    ? ["колибка", "kolébka", "качательно-круговые движения", "колыбелька"]
                     : []),
                   s[0],
                   s[1],

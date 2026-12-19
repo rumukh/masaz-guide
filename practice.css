@@ -919,3 +919,86 @@ body:has(dialog[open]) {
     margin: 2px 0;
   }
 }
+.cradle-motion {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #edf4ec;
+}
+.cradle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0 0;
+}
+.cradle-controls button {
+  font-size: 14px;
+  line-height: 1.2;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  color: #14524e;
+  border: 1px solid #96b9b2;
+}
+.cradle-controls button:first-child {
+  background: #145951;
+  color: white;
+  border-color: #145951;
+}
+.cradle-demo .cradle-study p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0;
+}
+.cradle-demo .cradle-zoom {
+  font-size: 14px;
+  min-height: 36px;
+  text-align: center;
+  color: #11504a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cradle-still {
+  background: #edf4ec;
+}
+.cradle-demo {
+  margin-top: 8px;
+}
+@media (max-width: 440px) {
+  .cradle-controls button {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  .cradle-controls {
+    gap: 5px;
+  }
+}
+@media (max-width: 358px) {
+  .cradle-controls button {
+    font-size: 12px;
+    padding: 6px 5px;
+  }
+}
+@media print {
+  .cradle-demo .cradle-still {
+    height: 115px;
+  }
+  .cradle-demo {
+    margin-top: 1px;
+  }
+}
+
+.cradle-jump {
+  display: block;
+  font-size: 14px;
+  color: #145951;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  min-height: 36px;
+  margin-top: 4px;
+}

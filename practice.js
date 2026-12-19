@@ -84,21 +84,6 @@ const studyArt = (() => {
       )
       .join("");
   }
-  function lock(angle) {
-    return group(
-      `translate(115 76) rotate(${angle})`,
-      group("", path("M-134 -14 L-45 -22 Q-15 -41 8 -22 L6 19 Q-20 29 -45 9 L-134 17Z"), "clay") +
-        group("", path("M108 -14 L38 -21 Q14 -36 -4 -20 L-4 19 Q16 29 39 10 L108 18Z"), "sea") +
-        Array.from({ length: 8 }, (_, i) =>
-          group(
-            `translate(0 ${-24 + i * 6.5}) scale(${i % 2 ? -1 : 1} 1)`,
-            path("M-27 -2 Q-13 -7 14 -2 Q23 1 16 5 L-23 5") + path("M7 -1 l5 1", "detail"),
-            i % 2 ? "sea" : "clay",
-          ),
-        ).join("") +
-        group("", path("M-40 -16 Q-22 -38 0 -30 L13 -23 Q14 -16 4 -17 L-14 -20"), "clay"),
-    );
-  }
   const arrow = (x, y, angle, length) =>
     group(`translate(${x} ${y}) rotate(${angle})`, path(`M0 0H${length}m-7 -6 7 6 -7 6`, "pointer"));
   const wrap = (bg, art) =>
@@ -246,7 +231,7 @@ const studyArt = (() => {
           eightHands(),
         ) + (t ? path("M152 103a18 18 0 1 0 12 -31l4 8m-4 -8 9 -3", "pointer") : A(121, 106, -42, 54)),
       ),
-    rock: (t) => wrap("heel", lock(t ? 11 : -11)),
+    rock: (t) => cradleFigure(t ? 0.5 : 0, t ? 0.94 : 0.06),
     ach: (t) => wrap("heel", grip(t ? 129 : 87, 77, 6, 4) + A(84, 134, 0, 53)),
     round: (t) =>
       wrap(
@@ -357,9 +342,9 @@ const demos = {
     [
       "rock",
       "Kolíbka",
-      "Пальцы переплетены",
-      "Перекат вместе",
-      "Переплети пальцы обеих рук над участком у пятки. Кисти слегка покачиваются как одно целое, не размыкая пальцев. Слева на рисунке пятка, справа голень.",
+      "Обхват над пяткой",
+      "Покачивание к икре",
+      "Обхвати ногу с двух сторон и сцепи пальцы в замок. Обе кисти движутся как одно целое: покачивай их по небольшому кругу, постепенно продвигаясь от пятки к икре вдоль ахиллова сухожилия.",
     ],
     [
       "ach",
@@ -497,7 +482,7 @@ function practice(key, paper = false) {
     return `<div class="practice"><div class="overline">Где менять контакт</div><div class="demo">${paper ? scapulaTriplet() : `<button class="zoom-pair" data-demo="sije/3" data-idx="0" aria-label="Три участка растирания">${scapulaTriplet()}<span>Увеличить ↗</span></button>`}</div></div>`;
   const ds = demos[key];
   if (!ds) return "";
-  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => (d[0] === "knead" ? `<div class="demo phase-review"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Сравнить две фазы волны">${phasePair(d)}<span>Сравнить фазы ↗</span></button>`}</div>` : `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`)).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
+  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => (d[0] === "rock" ? `<div class="demo cradle-demo">${paper ? `<div class="stamp"><strong>Kolíbka · Колыбелька</strong></div>${phasePair(d)}` : `${cradleStudy()}<button class="zoom-pair cradle-zoom" data-demo="${key}" data-idx="${i}">Сравнить два положения ↗</button>`}<p>${d[4]}</p></div>` : d[0] === "knead" ? `<div class="demo phase-review"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Сравнить две фазы волны">${phasePair(d)}<span>Сравнить фазы ↗</span></button>`}</div>` : `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`)).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
 }
 function studyModal(title, html) {
   const dialog = document.getElementById("study");
