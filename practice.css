@@ -64,8 +64,7 @@
 .stamp strong {
   font-size: 16px;
 }
-.stamp time,
-#study time {
+#study .step-ref {
   color: #854118;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -233,7 +232,6 @@ body:has(dialog[open]) {
   }
   .practice small,
   .overline,
-  .stamp time,
   .pair span {
     font-size: 8pt;
   }
@@ -431,4 +429,108 @@ body:has(dialog[open]) {
     color: #304340;
     break-after: avoid;
   }
+}
+.wave-box {
+  margin: 14px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--edge);
+  break-inside: avoid;
+}
+.wave-box strong {
+  font-size: 16px;
+  color: #1c5d54;
+}
+.wave-box p,
+#study .wave-box p {
+  font-size: 15px;
+  line-height: 1.48;
+  margin: 8px 0 14px;
+}
+.wave-box svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 9px auto 0;
+  border-radius: 14px;
+  background: #edf3ec;
+  overflow: hidden;
+}
+.wave-caption {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 7px 0;
+  color: #164d49;
+}
+.wave-controls {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wave-controls button,
+.wave-open {
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  min-height: 42px;
+  line-height: 1.2;
+  color: var(--accent);
+  border: 1px solid #92b5af;
+}
+.wave-controls button:first-child {
+  color: white;
+  background: #145a55;
+  border-color: #145a55;
+}
+.wave-controls button[aria-pressed="true"] {
+  background: #d9ede3;
+  color: #12423e;
+  border-color: #145a55;
+}
+.wave-open {
+  margin: 10px 0;
+  width: 100%;
+  color: #15554e;
+}
+.zoom-pair .wave-static {
+  aspect-ratio: 2/1;
+}
+.wave-static {
+  background: #edf3ec;
+}
+#study .wave-box {
+  border: 0;
+  padding: 0;
+}
+@media (max-width: 410px) {
+  .wave-controls button {
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+  .wave-caption {
+    font-size: 13px;
+  }
+}
+@media print {
+  .wave-box {
+    border: 0;
+    padding: 0;
+    margin: 4px 0;
+  }
+  .wave-box svg {
+    height: 100px;
+    margin: 3px auto;
+    print-color-adjust: exact;
+  }
+  .wave-box strong,
+  .wave-box p {
+    font-size: 9pt;
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+}
+
+.wave-box {
+  scroll-margin-top: 16px;
 }

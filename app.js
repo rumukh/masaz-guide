@@ -10,9 +10,10 @@ function rows(s, key, paper = false) {
         return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
       })
       .join("")}</div>` +
+    waveLesson(key, paper) +
     bookNote(key, paper) +
     practice(key, paper) +
-    (s[5] ? `<aside><b>Сверить с показом</b>${s[5]}</aside>` : "")
+    (s[5] ? `<aside><b>Уточнить на занятии</b>${s[5]}</aside>` : "")
   );
 }
 let timers = [];
@@ -50,7 +51,7 @@ function render() {
  <section><div class="meter"><b>Этап ${num(i + 1)} / ${num(steps.length)}</b><div>${steps.map((t, j) => `<a href="${link(l, j)}" aria-label="${j + 1}. ${t[1]}" class="${j <= i ? "filled" : ""}"></a>`).join("")}</div></div>
  <div aria-live="polite"><h2>${s[1]}</h2><div class="czech" lang="cs">${s[0]}</div>${i === 0 ? `<div class="mobile-note">${intro}</div>` : ""}${rows(s, key + "/" + (i + 1))}</div>
  <div class="paging"><a id="prev" ${i ? `href="${link(l, i - 1)}"` : 'aria-disabled="true"'}>${chevron}Назад</a><a id="next" href="${end ? link(l, 0) : link(l, i + 1)}">${end ? "Повторить" : "Дальше"}${chevron}</a></div></section></div>
- <div id="all"><h2>Все этапы <span>· ${name.toLowerCase()}</span></h2><div class="list">${steps.map((t, j) => `<a href="${link(l, j)}" ${i === j ? 'aria-current="step"' : ""}><em>${num(j + 1)}</em><div>${t[1]}<small lang="cs">${t[0]}</small>${demos[key + "/" + (j + 1)] ? '<small class="has-practice">Разбор по видео</small>' : ""}</div>${chevron}</a>`).join("")}</div></div>`;
+ <div id="all"><h2>Все этапы <span>· ${name.toLowerCase()}</span></h2><div class="list">${steps.map((t, j) => `<a href="${link(l, j)}" ${i === j ? 'aria-current="step"' : ""}><em>${num(j + 1)}</em><div>${t[1]}<small lang="cs">${t[0]}</small>${demos[key + "/" + (j + 1)] ? '<small class="has-practice">Разбор движения</small>' : ""}</div>${chevron}</a>`).join("")}</div></div>`;
   if ($("#guide .motion")) $("#guide .motion").onclick = showRoute;
   $("#contents").onclick = () => $("#all").scrollIntoView();
   $("#paper").innerHTML =
@@ -63,7 +64,7 @@ function render() {
       .join("");
 }
 const dict = [
-  ["kolébka / kolíbka", "два написания «колыбельки» в учебнике и конспекте"],
+  ["kolébka / kolíbka", "два варианта названия «колыбельки»"],
   ["vrtání", "«сверление»; на ладони не путать с «колыбелькой»"],
   ["palcový / malíkový val", "возвышение у большого пальца / у мизинца"],
   ["metakarpální / metatarzální prostory", "межпястные промежутки кисти / межплюсневые промежутки стопы"],
@@ -72,12 +73,12 @@ const dict = [
   ["kolíbka", "«колыбелька»; у пятки кисти с переплетёнными пальцами покачиваются вместе"],
   ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
   ["žehlička", "«утюжок»: на спине кулак к плечу, раскрытая ладонь обратно"],
-  ["ohýnek", "«огонёк»; у колена и на икре в конспекте указаны разные варианты"],
+  ["ohýnek", "«огонёк»; у колена и на икре это разные варианты приёма"],
   ["zadělávání těsta", "«замешивание теста»: поколачивание с вибрацией на бедре, колено согнуто"],
   ["tření", "поглаживание"],
   ["úvodní / závěrečné", "начальное / заключительное"],
   ["vytírání", "выглаживание"],
-  ["obtahování", "проход вдоль участка, в этих записях часто тылом кисти"],
+  ["obtahování", "проход вдоль участка, часто тылом кисти"],
   ["hnětení", "разминание"],
   ["roztírání", "растирание"],
   ["tepání", "ударные приёмы"],
@@ -87,6 +88,10 @@ const dict = [
   ["vytřásání", "встряхивание"],
   ["smetání – pejsek", "сметание — «собачка»"],
   ["vějířovité sekání", "веерообразное рубление"],
+  [
+    "vlnovité hnětení",
+    "волнообразное разминание: две кисти захватывают мышцу рядом и смещают её в противоположные стороны, меняя направление",
+  ],
   ["vlnovité / krouživé", "волнообразное / круговое"],
   ["finské hnětení", "финское разминание: змейка и спирали"],
   ["vidlicí", "«вилкой» — промежутком между большим и указательным пальцами"],
@@ -122,7 +127,7 @@ function search() {
                   s[0],
                   s[1],
                   ...book[l[0] + "/" + (i + 1)].slice(1),
-                  ...(demos[l[0] + "/" + (i + 1)] || []).map((d) => d[2]),
+                  ...(demos[l[0] + "/" + (i + 1)] || []).map((d) => d[1]),
                   ...s[4].map((r) => r.split("|").slice(1).join(" ")),
                 ].join(" "),
               ).includes(q)
