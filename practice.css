@@ -534,3 +534,279 @@ body:has(dialog[open]) {
 .wave-box {
   scroll-margin-top: 16px;
 }
+.wave-box .overline {
+  margin-bottom: 5px;
+}
+.wave-box .wave-hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 9px 0 2px;
+}
+.grip-detail summary {
+  font-size: 14px;
+  cursor: pointer;
+  padding: 12px 0 1px;
+  color: #15554e;
+  font-weight: 600;
+}
+.wave-special {
+  margin: 10px 0;
+  border-left: 3px solid #d18952;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+.wave-special p {
+  margin-top: 5px;
+}
+.wave-controls button:first-child {
+  min-width: 138px;
+}
+.zoom-pair .wave-static {
+  aspect-ratio: 360/157;
+}
+.wave-static {
+  overflow: hidden;
+}
+.wave-box .wave-motion {
+  max-width: 410px;
+}
+.wave-play .wave-motion {
+  max-height: 260px;
+}
+@media (max-width: 370px) {
+  .wave-controls button:first-child {
+    min-width: 0;
+  }
+  .wave-controls button {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
+@media print {
+  .wave-special,
+  .wave-box .overline {
+    font-size: 9pt;
+  }
+  .wave-special {
+    padding: 4px 6px;
+  }
+  .wave-box .overline {
+    display: none;
+  }
+  .wave-static {
+    height: 83px;
+  }
+}
+.scapula {
+  scroll-margin-top: 10px;
+}
+.scapula figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 7px;
+}
+.scapula .anatomy {
+  height: clamp(280px, 24vw, 355px);
+}
+.path-controls {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 6px auto;
+}
+.path-controls button,
+.path-start {
+  min-height: 40px;
+  font-size: 14px;
+  color: var(--tone);
+  border-radius: 11px;
+  padding: 5px 9px;
+  border: 1px solid #a7c0b6;
+  background: #fffdf7;
+  gap: 5px;
+}
+.path-controls b {
+  background: var(--tone);
+  color: white;
+  width: 21px;
+  height: 21px;
+  line-height: 21px;
+  border-radius: 50%;
+}
+.path-controls button[aria-pressed="true"] {
+  background: var(--tone);
+  color: white;
+}
+.path-start {
+  background: #10504e;
+  color: white;
+  margin: 8px auto 0;
+  padding: 6px 17px;
+}
+.path-start:hover {
+  color: #134b45;
+  background: white;
+}
+.path-info {
+  font-size: 14px;
+  line-height: 1.3;
+  color: #19493f;
+  margin: 8px 5px 3px;
+}
+.segment-name {
+  display: block;
+  color: var(--tone);
+  font-size: 16px;
+}
+.scapula-row .icon .mark {
+  fill: var(--tone);
+  stroke: var(--tone);
+}
+.scapula-row small {
+  color: #546866;
+}
+.scapula-row.on-path {
+  background: #eff5eb;
+  box-shadow: inset 3px 0 var(--tone);
+}
+.contact-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  text-align: center;
+  margin: 9px 0;
+}
+.contact-three strong,
+.contact-three span {
+  display: block;
+  line-height: 1.3;
+  font-size: 14px;
+}
+.contact-three span {
+  font-weight: 400;
+  margin-top: 3px;
+}
+.contact-three strong {
+  color: var(--tone);
+  margin-top: 6px;
+}
+.zoom-pair .contact-three .sketch,
+#study .contact-three .sketch {
+  height: 104px;
+  width: 100%;
+  aspect-ratio: auto;
+  background: #f4f3ec;
+}
+.contact-three .skin {
+  stroke-width: 4;
+}
+.contact-three .line {
+  stroke-width: 3;
+}
+#study .contact-three .sketch {
+  height: 165px;
+}
+@media (max-width: 760px) {
+  .scapula .anatomy {
+    height: clamp(180px, 27svh, 255px);
+  }
+  .path-controls button {
+    font-size: 12px;
+    gap: 3px;
+    padding: 5px 6px;
+    min-height: 37px;
+  }
+  .path-controls b {
+    width: 17px;
+    height: 17px;
+    line-height: 17px;
+  }
+  .path-info {
+    font-size: 13px;
+  }
+  .path-start {
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .contact-three span,
+  .contact-three strong {
+    font-size: 12px;
+  }
+  .contact-three {
+    gap: 4px;
+  }
+  .zoom-pair .contact-three .sketch,
+  #study .contact-three .sketch {
+    height: 85px;
+  }
+  .scapula figcaption {
+    font-size: 12px;
+    margin: 0;
+  }
+}
+@media (max-width: 359px) {
+  .path-controls button {
+    padding: 4px;
+    font-size: 11px;
+  }
+  .path-controls {
+    gap: 3px;
+  }
+}
+@media print {
+  .scapula .anatomy {
+    height: auto;
+    max-height: 158px;
+    print-color-adjust: exact;
+  }
+  .scapula figcaption {
+    font-size: 9pt;
+  }
+  .path-controls,
+  .path-info,
+  .path-start {
+    display: none;
+  }
+  .segment-name {
+    font-size: 10pt;
+  }
+  .scapula-row p {
+    font-size: 9.5pt;
+  }
+}
+
+.compare-book {
+  color: #17544d;
+  font-size: 14px;
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.scapula .path-info {
+  min-height: 1.4em;
+}
+@media (max-width: 359px) {
+  .path-controls button {
+    padding: 4px 3px;
+  }
+  .path-info {
+    font-size: 12px;
+  }
+}
+@media print {
+  .contact-three .sketch {
+    height: 57px;
+  }
+  .contact-three {
+    margin: 3px 0;
+  }
+  .contact-three strong,
+  .contact-three span {
+    font-size: 8pt;
+    margin-top: 1px;
+  }
+  .contact-three strong {
+    print-color-adjust: exact;
+  }
+}

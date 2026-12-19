@@ -249,17 +249,13 @@ const studyArt = (() => {
           p(140, t ? 86 : 38, -157, 1, "open", t ? 0.68 : 0.51) +
           A(t ? 155 : 61, 69, 90, 30),
       ),
-    neck: (t) =>
-      wrap("neck", p(101, t ? 88 : 53, 92, 0, "open", 0.68) + p(104, t ? 53 : 88, -92, 1, "open", 0.65)),
-    nape: (t) =>
+    pressHip: (t) =>
       wrap(
-        "neck",
-        p(48, 83, 64, 1, "open", 0.66) +
-          p(t ? 154 : 131, t ? 97 : 62, 122, 0, "open", 0.57) +
-          A(161, 48, 49, 32),
+        "hip",
+        p(84, 55, 110, 0, "fist", 0.94) +
+          p(136, 81, -52, 1, "fist", 0.94) +
+          A(t ? 166 : 56, t ? 44 : 21, 90, 22),
       ),
-    glute: (t) =>
-      t ? wrap("hip", p(84, 55, 110, 0, "fist", 0.94) + p(136, 81, -52, 1, "fist", 0.94)) : waveFrame(0),
     eight: (t) =>
       wrap(
         "hip",
@@ -329,15 +325,6 @@ const demos = {
       "Встань сбоку. При движении к плечам пальцы согнуты, ладони повёрнуты вверх. У плеч кисти разворачиваются и возвращаются раскрытыми ладонями к пояснице. Это проход тылом кистей, не «волны».",
     ],
   ],
-  "zada/3": [
-    [
-      "knead",
-      "Vlnovité hnětení",
-      "Левая от себя, правая к себе",
-      "Левая к себе, правая от себя",
-      "Обе руки работают одновременно. Пока левая смещает мышцу от себя, правая смещает её к себе. Затем обе меняют направление. Повторяй этот цикл, постепенно продвигаясь вдоль мышцы.",
-    ],
-  ],
   "zada/5": [
     [
       "iron",
@@ -356,31 +343,22 @@ const demos = {
       "Кисти сменяют друг друга короткими сметающими движениями. Пальцы слегка согнуты. Стрелки обозначают очередность касаний. Затем переходи к веерообразному рублению.",
     ],
   ],
-  "sije/2": [
-    [
-      "nape",
-      "Od hlavy dolů",
-      "У основания шеи",
-      "К плечу",
-      "Клиент сидит. Одна кисть остаётся на противоположном плече, другая движется по мышце от шеи к плечу. Затем смени сторону.",
-    ],
-  ],
   "sije/3": [
     [
-      "neck",
-      "Šíje · poloha rukou",
-      "Кисти одна над другой",
-      "Смена рук",
-      "На переходе между приёмами кисти по очереди проходят поперёк задней поверхности шеи. На рисунке показано их взаимное положение, не траектория кругового растирания.",
+      "scapula",
+      "Roztírání · tři kroky",
+      "",
+      "",
+      "У плеча смени основание ладони на четыре пальца. У нижнего угла лопатки перейди на большой палец и смени направление: теперь вверх.",
     ],
   ],
   "hyzde/2": [
     [
-      "glute",
-      "Vlnovité hnětení → stlačování",
-      "Волна пальцами",
-      "Сдавливание кулаками",
-      "Сначала пальцы обеих рук захватывают мышцу рядом и смещают её в противоположные стороны, меняя направление. Затем кисти сжимаются в кулаки, опора переходит с одной на другую. Это надавливание, не удар.",
+      "pressHip",
+      "Stlačování pěstmi",
+      "Опора на одну кисть",
+      "Перенос на другую",
+      "После волны кисти сжаты в кулаки. Опора переходит с одной кисти на другую. Это надавливание, не поколачивание.",
     ],
   ],
   "hyzde/3": [
@@ -516,13 +494,27 @@ const demos = {
     ],
   ],
 };
+// Разбор обеих фаз — один и тот же для экрана, увеличения и печати.
+for (const key of Object.keys(waveGuides)) {
+  const wave = [
+    "knead",
+    "Vlnovité hnětení",
+    "Левая от себя, правая к себе",
+    "Левая к себе, правая от себя",
+    "Кисти работают одновременно. Волна возникает из-за смены направлений, а не потому, что руки скользят по волнистой линии.",
+  ];
+  demos[key] = [wave, ...(demos[key] || [])];
+}
 function phasePair(d) {
+  if (d[0] === "scapula") return scapulaTriplet();
   return `<div class="pair">${[0, 1].map((t) => `<div>${studyArt[d[0]](t)}<span>${t + 1} · ${d[2 + t]}</span></div>`).join("")}</div>`;
 }
 function practice(key, paper = false) {
+  if (key === "sije/3")
+    return `<div class="practice"><div class="overline">Где менять контакт</div><div class="demo">${paper ? scapulaTriplet() : `<button class="zoom-pair" data-demo="sije/3" data-idx="0" aria-label="Три участка растирания">${scapulaTriplet()}<span>Увеличить ↗</span></button>`}</div></div>`;
   const ds = demos[key];
   if (!ds) return "";
-  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
+  return `<div class="practice"><div class="overline">Как работают руки</div>${ds.map((d, i) => (d[0] === "knead" ? `<div class="demo phase-review"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Сравнить две фазы волны">${phasePair(d)}<span>Сравнить фазы ↗</span></button>`}</div>` : `<div class="demo"><div class="stamp"><strong lang="cs">${d[1]}</strong></div>${paper ? phasePair(d) : `<button class="zoom-pair" data-demo="${key}" data-idx="${i}" aria-label="Увеличить схему ${d[1]}">${phasePair(d)}<span>Увеличить ↗</span></button>`}<p>${d[4]}</p></div>`)).join("")}<small>Цвета различают кисти. Схема не задаёт силу и темп.</small></div>`;
 }
 function studyModal(title, html) {
   const dialog = document.getElementById("study");
@@ -562,7 +554,7 @@ function openDemo(btn) {
     d = demos[btn.dataset.demo][btn.dataset.idx];
   studyModal(
     d[1],
-    `<p>${l[1]} · ${l[4][index - 1][1]}</p><div class="large-pair">${phasePair(d)}</div><p>${d[4]}</p><small>Цвета различают кисти, а не силу давления. Схемы — для повторения после занятия.</small>`,
+    `<p>${l[1]} · ${d[0] === "knead" ? waveGuides[btn.dataset.demo][0] : l[4][index - 1][1]}</p><div class="large-pair">${phasePair(d)}</div><p>${d[4]}</p><small>${d[0] === "scapula" ? "Цвета и номера соответствуют трём участкам на схеме спины." : "Цвета различают кисти, а не силу давления. Схемы — для повторения после занятия."}</small>`,
   );
 }
 document.getElementById("show-study").onclick = showIndex;
@@ -574,7 +566,9 @@ let focusDemo = null;
 function scrollToDemo() {
   if (focusDemo === null) return;
   const wave = document.querySelector("#guide .wave-box");
-  if (wave) wave.scrollIntoView({ block: "start" });
+  if (document.querySelector("#guide .scapula"))
+    document.querySelector("#guide .scapula").scrollIntoView({ block: "start" });
+  else if (wave && focusDemo === 0) wave.scrollIntoView({ block: "start" });
   else document.querySelectorAll("#guide .demo")[focusDemo]?.scrollIntoView({ block: "center" });
   focusDemo = null;
 }

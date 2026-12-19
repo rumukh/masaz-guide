@@ -286,11 +286,11 @@ const book = {
   ],
   "sije/2": [
     "45",
-    "На фото волнообразное разминание выполняется сзади. Одна кисть у основания шеи, другая у перехода к плечу.",
+    "Ориентир — переход от задней поверхности шеи к надплечью. На фото видно положение рук, но не смену направлений.",
   ],
   "sije/3": [
     "45",
-    "Сравни два контакта: основание ладони и собранные кончики пальцев. Вторая рука остаётся на плече.",
+    "На этой странице показаны первые два контакта: пятка ладони и собранные кончики пальцев. Возврат большим пальцем на ней не изображён.",
     "contactsHeel",
     "Основание ладони",
     "Собранные кончики",
@@ -314,6 +314,8 @@ function bookNote(key, paper) {
   if (!entry) return "";
   const [page, note, art] = entry;
   const title = `Учебник · с. ${page}`;
+  if (key === "sije/3")
+    return `<div class="book-note"><div class="book-line"><strong>${title}</strong>${paper ? "" : '<button class="book-index">Все страницы ↗</button>'}</div><p>${note}</p>${paper ? "" : `<button class="compare-book" data-book="${key}" aria-label="Сравнить первые два контакта">Сравнить первые два контакта ↗</button>`}</div>`;
   return `<div class="book-note"><div class="book-line"><strong>${title}</strong>${paper ? "" : '<button class="book-index">Все страницы ↗</button>'}</div>${!art ? "" : paper ? bookPair(key) : `<button class="zoom-pair" data-book="${key}" aria-label="Увеличить: ${entry[3]} и ${entry[4]}">${bookPair(key)}<span>Увеличить ↗</span></button>`}<p>${note}</p></div>`;
 }
 const orderBook = ["zada", "dk-z", "hyzde", "dk-p", "bricho", "hrudnik", "hk", "sije"];

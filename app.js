@@ -7,18 +7,26 @@ function rows(s, key, paper = false) {
     `<div class="rows">${s[4]
       .map((a, i) => {
         const [k, cz, ru] = a.split("|");
+        if (key === "sije/3") {
+          const part = scapulaSteps[i];
+          return `<div class="row scapula-row" style="--tone:${part.color}"><div class="icon">${icon(k)}</div><div><b class="segment-name">${i + 1} · ${part.name}</b><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
+        }
         return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
       })
       .join("")}</div>` +
     waveLesson(key, paper) +
-    bookNote(key, paper) +
-    practice(key, paper) +
-    (s[5] ? `<aside><b>Уточнить на занятии</b>${s[5]}</aside>` : "")
+    (key === "sije/3"
+      ? practice(key, paper) + bookNote(key, paper)
+      : bookNote(key, paper) + practice(key, paper)) +
+    (s[5] ? `<aside><b>${key === "sije/3" ? "Ориентир" : "Уточнить на занятии"}</b>${s[5]}</aside>` : "")
   );
 }
 let timers = [];
 function showRoute() {
   const button = $("#guide .motion");
+  const wave = $("#guide .wave-play");
+  if (wave?.frame) moveWave(wave, "play");
+  $("#guide .wave-route")?.remove();
   button.disabled = true;
   for (const m of document.querySelectorAll("#guide animateMotion")) {
     const wait = Number(m.dataset.order) * 1850;
@@ -81,6 +89,9 @@ const dict = [
   ["obtahování", "проход вдоль участка, часто тылом кисти"],
   ["hnětení", "разминание"],
   ["roztírání", "растирание"],
+  ["trapézový sval", "трапециевидная мышца"],
+  ["široký sval zádový", "широчайшая мышца спины"],
+  ["vnitřní okraj lopatky", "внутренний край лопатки, обращённый к позвоночнику"],
   ["tepání", "ударные приёмы"],
   ["chvění", "вибрация"],
   ["přerušovaný stisk", "прерывистое сжимание"],
@@ -124,6 +135,9 @@ function search() {
             .map((s, i) =>
               norm(
                 [
+                  ...(l[0] === "sije" && i === 2
+                    ? ["trapézový sval", "široký sval zádový", "vnitřní okraj lopatky", "пятка ладони"]
+                    : []),
                   s[0],
                   s[1],
                   ...book[l[0] + "/" + (i + 1)].slice(1),

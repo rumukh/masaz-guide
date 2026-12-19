@@ -234,6 +234,7 @@ const areas = {
 const routes = {
   both: ["M118 191 L118 105 M201 105 L201 191", "Тыл кистей: вверх и вниз"],
   upneck: ["M99 78 Q139 67 142 38 M221 78 Q181 67 178 38", "От плеч к голове"],
+  neckWave: ["M179 47 Q186 67 221 78 M141 47 Q134 67 99 78", "От основания шеи к плечу"],
   downneck: ["M142 38 Q139 67 99 78 M178 38 Q181 67 221 78", "От головы к плечам"],
   clock: ["M141 158 A38 38 0 1 1 124 181", "По часовой стрелке"],
   out: ["M137 113 L96 113 M183 113 L224 113", "Наружу, к бедру"],
@@ -246,6 +247,7 @@ const routes = {
 };
 let serial = 0;
 function plate(s) {
+  if (s[3]==="scapula") return scapulaMap();
   const [body, label, spot, box = "0 0 320 300"] = areas[s[2]],
     route = routes[s[3]],
     id = "a" + ++serial,
@@ -254,10 +256,10 @@ function plate(s) {
   const arrow = paths
     .map(
       (d, j) =>
-        `<path d="${d}" fill="none" stroke="#fff9ed" stroke-width="${7 * w}" stroke-linecap="round"/><path d="${d}" stroke="#064e50" stroke-width="${3.7 * w}" fill="none" stroke-linecap="round" marker-end="url(#${id})"/><circle r="${6 * w}" fill="#fcaf60" stroke="#153f37" stroke-width="${2 * w}" visibility="hidden"><animateMotion begin="indefinite" dur="1.8s" path="${d}" data-order="${s[3] === "inout" ? j : 0}"/></circle>`,
+        `<path d="${d}" fill="none" stroke="#fff9ed" stroke-width="${7 * w}" stroke-linecap="round"/><path d="${d}" stroke="#064e50" stroke-width="${3.7 * w}" fill="none" stroke-linecap="round" marker-end="url(#${id})"/><circle r="${6 * w}" fill="#fcaf60" stroke="#153f37" stroke-width="${2 * w}" visibility="hidden"><animateMotion begin="indefinite" dur="1.8s" path="${d}" data-order="${["inout", "neckWave", "out"].includes(s[3]) ? j : 0}"/></circle>`,
     )
     .join("");
-  return `<figure><svg class="anatomy" viewBox="${box}" role="img" aria-label="${label}${route ? " · " + route[1] : ""}"><defs><marker id="${id}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#064e50" d="M0 0L4.8 2.5 0 5 1.1 2.5Z"/></marker></defs>${body}${spot}${arrow}</svg><figcaption><span>${label}</span>${route ? `<b>${route[1]}</b>` : ""}</figcaption>${route ? '<button class="motion" type="button" aria-label="Показать направление движения">▷ Показать ход</button>' : ""}</figure>`;
+  return `<figure><svg class="anatomy" viewBox="${box}" role="img" aria-label="${label}${route ? " · " + route[1] : ""}"><defs><marker id="${id}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#064e50" d="M0 0L4.8 2.5 0 5 1.1 2.5Z"/></marker></defs>${body}${spot}${arrow}</svg><figcaption><span>${label}</span>${route ? `<b>${route[1]}</b>` : ""}</figcaption>${route ? '<button class="motion" type="button" aria-label="Показать направление движения">▷ Показать направление</button>' : ""}</figure>`;
 }
 const handMarks = {
   palm: "M121 147 L206 150 L189 229 L132 229 Z",
