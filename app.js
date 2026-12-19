@@ -2,14 +2,16 @@ const $ = (q) => document.querySelector(q),
   num = (n) => String(n).padStart(2, "0");
 const link = (l, i) => `#${l[0]}/${i + 1}`;
 const chevron = '<svg viewBox="0 0 24 24"><path d="M5 12H19M13 6L19 12L13 18"/></svg>';
-function rows(s) {
+function rows(s, key, paper = false) {
   return (
     `<div class="rows">${s[4]
       .map((a, i) => {
         const [k, cz, ru] = a.split("|");
         return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
       })
-      .join("")}</div>` + (s[5] ? `<aside><b>Сверить с показом</b>${s[5]}</aside>` : "")
+      .join("")}</div>` +
+    practice(key, paper) +
+    (s[5] ? `<aside><b>Сверить с показом</b>${s[5]}</aside>` : "")
   );
 }
 let timers = [];
@@ -45,9 +47,9 @@ function render() {
     `<div class="heading"><div><h1>${name}</h1><span lang="cs">${cz}</span></div><button id="contents">Все этапы · ${steps.length} <span>↓</span></button></div>
  <div class="board ${i === 0 ? "initial" : ""}"><div class="visual">${plate(s)}<div class="note"><b>К комплексу</b>${intro}</div></div>
  <section><div class="meter"><b>Этап ${num(i + 1)} / ${num(steps.length)}</b><div>${steps.map((t, j) => `<a href="${link(l, j)}" aria-label="${j + 1}. ${t[1]}" class="${j <= i ? "filled" : ""}"></a>`).join("")}</div></div>
- <div aria-live="polite"><h2>${s[1]}</h2><div class="czech" lang="cs">${s[0]}</div>${i === 0 ? `<div class="mobile-note">${intro}</div>` : ""}${rows(s)}</div>
+ <div aria-live="polite"><h2>${s[1]}</h2><div class="czech" lang="cs">${s[0]}</div>${i === 0 ? `<div class="mobile-note">${intro}</div>` : ""}${rows(s, key + "/" + (i + 1))}</div>
  <div class="paging"><a id="prev" ${i ? `href="${link(l, i - 1)}"` : 'aria-disabled="true"'}>${chevron}Назад</a><a id="next" href="${end ? link(l, 0) : link(l, i + 1)}">${end ? "Повторить" : "Дальше"}${chevron}</a></div></section></div>
- <div id="all"><h2>Все этапы <span>· ${name.toLowerCase()}</span></h2><div class="list">${steps.map((t, j) => `<a href="${link(l, j)}" ${i === j ? 'aria-current="step"' : ""}><em>${num(j + 1)}</em><div>${t[1]}<small lang="cs">${t[0]}</small></div>${chevron}</a>`).join("")}</div></div>`;
+ <div id="all"><h2>Все этапы <span>· ${name.toLowerCase()}</span></h2><div class="list">${steps.map((t, j) => `<a href="${link(l, j)}" ${i === j ? 'aria-current="step"' : ""}><em>${num(j + 1)}</em><div>${t[1]}<small lang="cs">${t[0]}</small>${demos[key + "/" + (j + 1)] ? '<small class="has-practice">Разбор по видео</small>' : ""}</div>${chevron}</a>`).join("")}</div></div>`;
   if ($("#guide .motion")) $("#guide .motion").onclick = showRoute;
   $("#contents").onclick = () => $("#all").scrollIntoView();
   $("#paper").innerHTML =
@@ -55,11 +57,16 @@ function render() {
     steps
       .map(
         (t, j) =>
-          `<article>${plate(t)}<div><h3>${j + 1}. ${t[1]} · <span lang="cs">${t[0]}</span></h3>${rows(t)}</div></article>`,
+          `<article>${plate(t)}<div><h3>${j + 1}. ${t[1]} · <span lang="cs">${t[0]}</span></h3>${rows(t, key + "/" + (j + 1), true)}</div></article>`,
       )
       .join("");
 }
 const dict = [
+  ["kolíbka", "«колыбелька»; у пятки кисти с переплетёнными пальцами покачиваются вместе"],
+  ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
+  ["žehlička", "«утюжок»: на спине кулак к плечу, раскрытая ладонь обратно"],
+  ["ohýnek", "«огонёк»; у колена и на икре в конспекте указаны разные варианты"],
+  ["zadělávání těsta", "«замешивание теста» на бедре, колено согнуто"],
   ["tření", "поглаживание"],
   ["úvodní / závěrečné", "начальное / заключительное"],
   ["vytírání", "выглаживание"],
@@ -103,7 +110,14 @@ function search() {
         .map((l) =>
           l[4]
             .map((s, i) =>
-              norm([s[0], s[1], ...s[4].map((r) => r.split("|").slice(1).join(" "))].join(" ")).includes(q)
+              norm(
+                [
+                  s[0],
+                  s[1],
+                  ...(demos[l[0] + "/" + (i + 1)] || []).map((d) => d[2]),
+                  ...s[4].map((r) => r.split("|").slice(1).join(" ")),
+                ].join(" "),
+              ).includes(q)
                 ? `<a href="${link(l, i)}">${l[1]} · ${i + 1}. ${s[1]} ↗</a>`
                 : "",
             )
@@ -136,12 +150,13 @@ function topOfStep() {
 window.addEventListener("hashchange", () => {
   render();
   topOfStep();
+  scrollToDemo();
 });
 document.addEventListener("click", (e) => {
-  if (e.target.closest("a")?.getAttribute("href") === location.hash) topOfStep();
+  if (!e.defaultPrevented && e.target.closest("a")?.getAttribute("href") === location.hash) topOfStep();
 });
 document.addEventListener("keydown", (e) => {
-  if ($("#dictionary").open || e.ctrlKey || e.altKey || e.metaKey) return;
+  if ($("dialog[open]") || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.key === "ArrowRight") $("#next").click();
   if (e.key === "ArrowLeft") $("#prev").click();
 });

@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="lessons.js"></script>
     <script defer src="plates.js"></script>
+    <link rel="stylesheet" href="practice.css" />
+    <script defer src="practice.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -28,7 +30,7 @@
               stroke-linecap="round"
             /></svg
           >Masáž</a
-        ><span class="tag">Практикум</span
+        ><span class="tag">Практикум</span><button id="show-study">Разборы</button
         ><button id="dict">
           <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21" /></svg
           >Словарь</button
@@ -49,6 +51,7 @@
         суставы и подколенную ямку. При подозрении на тромбоз массаж не проводят.
       </footer>
     </main>
+    <dialog id="study" aria-label="Разборы по видео"></dialog>
     <dialog id="dictionary" aria-label="Чешско-русский словарь">
       <form method="dialog">
         <h2>Словарь</h2>

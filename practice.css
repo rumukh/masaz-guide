@@ -1,0 +1,308 @@
+.sketch {
+  display: block;
+  width: 100%;
+  background: linear-gradient(140deg, #f4f7ed, #e4efe8);
+  border-radius: 13px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  overflow: hidden;
+}
+.sketch .body-shape {
+  fill: #f7dfc2;
+  stroke: #af7f62;
+}
+.sketch .crease {
+  stroke: #c59774;
+  stroke-width: 1.35;
+  fill: none;
+}
+.sketch .clay {
+  stroke: #864629;
+  fill: #f5a173;
+}
+.sketch .sea {
+  stroke: #245c55;
+  fill: #88c9be;
+}
+.sketch .detail {
+  fill: none;
+  stroke-width: 1.25;
+}
+.sketch .pointer {
+  stroke: #093f44;
+  stroke-width: 3;
+  fill: none;
+}
+#show-study {
+  margin-left: auto;
+  min-height: 44px;
+}
+#dict {
+  margin-left: 0;
+}
+.practice {
+  margin-top: 10px;
+  padding: 17px 0 4px;
+  border-top: 1px solid var(--edge);
+}
+.overline {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.stamp {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 6px 0 9px;
+}
+.stamp strong {
+  font-size: 16px;
+}
+.stamp time,
+#study time {
+  color: #854118;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.demo + .demo {
+  padding-top: 12px;
+  margin-top: 16px;
+  border-top: 1px dashed #bed2cb;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+.pair span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.demo p,
+#study p {
+  font-size: 16px;
+  line-height: 1.48;
+  margin: 10px 0;
+}
+.practice small,
+#study small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.zoom-pair {
+  display: block;
+  width: 100%;
+  text-align: right;
+}
+.zoom-pair > span {
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zoom-pair:hover .sketch {
+  outline: 1px solid var(--accent);
+}
+#study {
+  width: min(680px, 96vw);
+  height: auto;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-top: 0;
+}
+#study form {
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+  gap: 10px;
+}
+#study h2 {
+  font-size: 30px;
+}
+#study h3 {
+  margin: 20px 0 4px;
+}
+#study h3 span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#study a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 2px;
+  font-size: 14px;
+  color: var(--muted);
+}
+#study a:hover {
+  background: var(--mint);
+}
+#study a b {
+  color: var(--ink);
+  font-size: 16px;
+}
+.large-pair .pair span {
+  font-size: 16px;
+}
+.list small.has-practice {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 12px;
+  }
+  header button {
+    font-size: 14px;
+  }
+  #dict svg {
+    display: none;
+  }
+  .pair {
+    gap: 6px;
+  }
+  .pair span {
+    font-size: 13px;
+  }
+  .demo p {
+    font-size: 15px;
+  }
+  #study {
+    padding: 0 15px 18px;
+  }
+  #study h2 {
+    font-size: 25px;
+  }
+  #study a {
+    gap: 9px;
+  }
+  .large-pair .pair {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .large-pair .sketch {
+    max-height: 32dvh;
+  }
+  .stamp strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  header nav {
+    gap: 9px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  header button {
+    font-size: 13px;
+  }
+}
+@media print {
+  .practice {
+    margin: 3px 0;
+    padding: 3px 0;
+  }
+  .practice small,
+  .overline,
+  .stamp time,
+  .pair span {
+    font-size: 8pt;
+  }
+  .stamp {
+    margin: 2px 0;
+  }
+  .stamp strong {
+    font-size: 9pt;
+  }
+  .demo {
+    break-inside: avoid;
+  }
+  .demo p {
+    font-size: 9pt;
+    margin: 2px 0;
+  }
+  .demo + .demo {
+    margin: 4px 0;
+    padding-top: 3px;
+  }
+  .sketch {
+    height: 83px;
+    print-color-adjust: exact;
+  }
+  .pair span {
+    text-align: center;
+  }
+  .pair {
+    gap: 5px;
+  }
+  .practice small {
+    margin-top: 4px;
+  }
+  article:has(.demo:nth-child(4)) {
+    display: block;
+    break-inside: auto;
+  }
+  article:has(.demo:nth-child(4)) figure {
+    width: 27%;
+    float: left;
+    margin-right: 15px;
+  }
+  article:has(.demo:nth-child(4)) .practice {
+    clear: both;
+  }
+}
+.zoom-pair .sketch {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210/144;
+  stroke: unset;
+}
+@media print {
+  .overline {
+    break-after: avoid;
+  }
+  article:has(.demo:nth-child(4)) {
+    break-inside: avoid;
+  }
+  article:has(.demo:nth-child(4)) figure {
+    height: auto;
+  }
+  #paper article:last-child {
+    break-before: avoid;
+  }
+  #paper article:nth-last-child(2) {
+    break-after: avoid;
+  }
+  .sketch {
+    height: 78px;
+  }
+}
