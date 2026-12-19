@@ -10,6 +10,7 @@ function rows(s, key, paper = false) {
         return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
       })
       .join("")}</div>` +
+    bookNote(key, paper) +
     practice(key, paper) +
     (s[5] ? `<aside><b>Сверить с показом</b>${s[5]}</aside>` : "")
   );
@@ -53,7 +54,7 @@ function render() {
   if ($("#guide .motion")) $("#guide .motion").onclick = showRoute;
   $("#contents").onclick = () => $("#all").scrollIntoView();
   $("#paper").innerHTML =
-    `<h1>${name} · ${cz}</h1><p>${intro}</p>` +
+    `<h1>${name} · ${cz}</h1><p>${intro}</p><footer>${$("main > footer").innerHTML}</footer>` +
     steps
       .map(
         (t, j) =>
@@ -62,11 +63,17 @@ function render() {
       .join("");
 }
 const dict = [
+  ["kolébka / kolíbka", "два написания «колыбельки» в учебнике и конспекте"],
+  ["vrtání", "«сверление»; на ладони не путать с «колыбелькой»"],
+  ["palcový / malíkový val", "возвышение у большого пальца / у мизинца"],
+  ["metakarpální / metatarzální prostory", "межпястные промежутки кисти / межплюсневые промежутки стопы"],
+  ["dribling", "вибрация плоскостью ладони на животе"],
+  ["osmička / protipohyb", "восьмёрка / встречное движение"],
   ["kolíbka", "«колыбелька»; у пятки кисти с переплетёнными пальцами покачиваются вместе"],
   ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
   ["žehlička", "«утюжок»: на спине кулак к плечу, раскрытая ладонь обратно"],
   ["ohýnek", "«огонёк»; у колена и на икре в конспекте указаны разные варианты"],
-  ["zadělávání těsta", "«замешивание теста» на бедре, колено согнуто"],
+  ["zadělávání těsta", "«замешивание теста»: поколачивание с вибрацией на бедре, колено согнуто"],
   ["tření", "поглаживание"],
   ["úvodní / závěrečné", "начальное / заключительное"],
   ["vytírání", "выглаживание"],
@@ -114,6 +121,7 @@ function search() {
                 [
                   s[0],
                   s[1],
+                  ...book[l[0] + "/" + (i + 1)].slice(1),
                   ...(demos[l[0] + "/" + (i + 1)] || []).map((d) => d[2]),
                   ...s[4].map((r) => r.split("|").slice(1).join(" ")),
                 ].join(" "),
@@ -151,6 +159,7 @@ window.addEventListener("hashchange", () => {
   render();
   topOfStep();
   scrollToDemo();
+  scrollToBook();
 });
 document.addEventListener("click", (e) => {
   if (!e.defaultPrevented && e.target.closest("a")?.getAttribute("href") === location.hash) topOfStep();

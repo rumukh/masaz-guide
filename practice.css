@@ -306,3 +306,129 @@ body:has(dialog[open]) {
     height: 78px;
   }
 }
+.book-note {
+  margin-top: 14px;
+  padding: 12px 14px 14px;
+  background: #f0f5ed;
+  border-radius: 14px;
+  break-inside: avoid;
+  color: var(--ink);
+}
+.book-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  font-size: 14px;
+  color: #18574f;
+}
+.book-line button {
+  font-size: 13px;
+  min-height: 34px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.book-note p {
+  font-size: 15px;
+  line-height: 1.48;
+  margin: 4px 0 0;
+}
+.book-note .sketch,
+#study .sketch {
+  background: #fffdf6;
+}
+.book-note .pair {
+  margin-top: 6px;
+}
+.source-switch {
+  color: var(--accent);
+  background: var(--mint);
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+#study details {
+  border-top: 1px solid var(--edge);
+}
+#study summary {
+  cursor: pointer;
+  font-size: 17px;
+  padding: 14px 0;
+  font-weight: bold;
+  color: var(--accent);
+}
+#study summary span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#study .ref {
+  white-space: nowrap;
+  min-width: 64px;
+  color: #16594f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sketch .second-hand .clay {
+  fill: #88c9be;
+  stroke: #245c55;
+}
+@media (max-width: 420px) {
+  .book-note {
+    padding: 8px 9px 10px;
+  }
+  .book-line,
+  .book-note p {
+    font-size: 14px;
+  }
+  .book-line button {
+    font-size: 12px;
+  }
+  .book-note .pair span {
+    font-size: 12px;
+  }
+}
+@media print {
+  .book-note {
+    padding: 4px 7px;
+    margin: 5px 0;
+    background: white;
+    border-left: 2px solid #619886;
+    border-radius: 0;
+  }
+  .book-line,
+  .book-note p,
+  .book-note .pair span {
+    font-size: 9pt;
+    line-height: 1.25;
+  }
+  .book-note .sketch {
+    height: 81px;
+  }
+  .book-note .pair {
+    margin: 3px auto;
+    text-align: center;
+  }
+  .book-note .pair span {
+    text-align: center;
+  }
+  .book-note p {
+    margin: 2px 0 0;
+  }
+}
+@media print {
+  main > footer {
+    display: none;
+  }
+  #paper footer {
+    margin: 6px 0;
+    line-height: 1.25;
+    border: 0;
+    padding: 5px 8px;
+    background: #f4f5ef;
+    color: #304340;
+    break-after: avoid;
+  }
+}
