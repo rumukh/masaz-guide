@@ -124,25 +124,7 @@ const studyArt = (() => {
   const line = (d) => path(d, "pointer"),
     spot = (x, y, rx, ry = rx, a = 0) =>
       `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})" fill="#127269" stroke="#09483e" stroke-width="1.3" fill-opacity=".72"/>`;
-  const pads = (t) =>
-    [0, 1]
-      .slice(0, t ? 2 : 1)
-      .map((i) =>
-        group(
-          `translate(${t ? 69 + 72 * i : 105} 78) scale(${i ? -1 : 1} 1)`,
-          p(0, 0, 0, 0, "open", 1, false) +
-            [
-              [-14, -40],
-              [-3, -48],
-              [8, -43],
-              [19, -31],
-            ]
-              .map(([x, y]) => spot(x, y, 4))
-              .join(""),
-          i ? "second-hand" : "",
-        ),
-      )
-      .join("");
+  const pads = (t) => group(`translate(${t ? 36 : 29} 3) scale(.71)`, eightHands(true, !t));
   Object.assign(ground, { torso, belly, palm, arm, blank: "" });
   const books = {
     chestPath: (t) =>
@@ -259,9 +241,10 @@ const studyArt = (() => {
     eight: (t) =>
       wrap(
         "hip",
-        p(t ? 126 : 75, t ? 63 : 92, 130, 0, "open", 0.68) +
-          p(t ? 146 : 95, t ? 48 : 77, 130, 1, "open", 0.68, 0) +
-          (t ? path("M152 89a18 18 0 1 0 23 -19l3 9m-3 -9 10 -2", "pointer") : A(105, 105, -38, 49)),
+        group(
+          `translate(${t ? 105 : 73} ${t ? 55 : 76}) rotate(-47) scale(.48) translate(-96 -96)`,
+          eightHands(),
+        ) + (t ? path("M152 103a18 18 0 1 0 12 -31l4 8m-4 -8 9 -3", "pointer") : A(121, 106, -42, 54)),
       ),
     rock: (t) => wrap("heel", lock(t ? 11 : -11)),
     ach: (t) => wrap("heel", grip(t ? 129 : 87, 77, 6, 4) + A(84, 134, 0, 53)),
@@ -367,7 +350,7 @@ const demos = {
       "Roztírání osmi prsty",
       "Наискось вверх",
       "Затем круги",
-      "Две кисти идут рядом. Четыре пальца одной и четыре другой работают как единая широкая полоса. После косого прохода следуют круги к наружной стороне бедра.",
+      "Сохраняй такое положение пальцев в обеих фазах. Сначала веди обе кисти наискось внутрь и вверх, затем кругами к тазобедренному суставу.",
     ],
   ],
   "dk-z/3": [

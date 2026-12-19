@@ -11,7 +11,7 @@ function rows(s, key, paper = false) {
           const part = scapulaSteps[i];
           return `<div class="row scapula-row" style="--tone:${part.color}"><div class="icon">${icon(k)}</div><div><b class="segment-name">${i + 1} · ${part.name}</b><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
         }
-        return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>`;
+        return `<div class="row"><div class="icon">${icon(k)}</div><div><small lang="cs">${cz}</small><p>${ru}</p></div></div>${k === "eight" ? eightPanel(paper) : ""}`;
       })
       .join("")}</div>` +
     waveLesson(key, paper) +
@@ -77,6 +77,7 @@ const dict = [
   ["palcový / malíkový val", "возвышение у большого пальца / у мизинца"],
   ["metakarpální / metatarzální prostory", "межпястные промежутки кисти / межплюсневые промежутки стопы"],
   ["dribling", "вибрация плоскостью ладони на животе"],
+  ["osmi prsty", "восемью пальцами: одна кисть поверх другой, пальцы чередуются, обе кисти работают вместе"],
   ["osmička / protipohyb", "восьмёрка / встречное движение"],
   ["kolíbka", "«колыбелька»; у пятки кисти с переплетёнными пальцами покачиваются вместе"],
   ["podpichování", "работа большими пальцами с двух сторон ахиллова сухожилия"],
@@ -137,6 +138,9 @@ function search() {
                 [
                   ...(l[0] === "sije" && i === 2
                     ? ["trapézový sval", "široký sval zádový", "vnitřní okraj lopatky", "пятка ладони"]
+                    : []),
+                  ...(s[4].some((a) => a.startsWith("eight|"))
+                    ? ["osmi prsty", "восемью пальцами", "восемь пальцев", "8 пальцев"]
                     : []),
                   s[0],
                   s[1],
