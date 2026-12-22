@@ -1,4 +1,8 @@
 // Оригинальные учебные схемы. Вся геометрия статична; стрелки — только явно названные направления.
+// Рисунки с руками лежат в art/ отдельными файлами. Цифра в конце имени — фаза.
+const artSrc = (file) => `art/${file}?v=hands1`;
+const picture = (name, alt = "", kind = "") =>
+  `<img class="sketch ${kind}" src="${artSrc(name + ".svg")}" alt="${alt}" width="380" height="197" />`;
 const shape = (d, c = "line") => `<path class="${c}" d="${d}"/>`;
 const sym = (x) => x + `<g transform="translate(320 0) scale(-1 1)">${x}</g>`;
 const skin = (d) => shape(d, "skin"),
@@ -285,11 +289,10 @@ const signs = {
 };
 function icon(key) {
   if (key === "twist") return twistIcon();
-  if (key === "cradle")
-    return `<svg viewBox="0 0 174 149" aria-hidden="true"><g transform="translate(87 76) scale(-.238 .238) translate(-468 -297)">${cradleFar}${cradleNear}</g></svg>`;
+  if (key === "cradle") return `<img src="${artSrc("cradleIcon.svg")}" alt="" />`;
   if (key === "fist")
     return `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#67483d" stroke-width="1.6" fill="#f2d8b9" stroke-linejoin="round"><path d="M16 58 L15 47 Q6 36 9 18 Q11 10 20 14 Q22 6 31 11 Q36 6 42 13 Q51 10 54 19 L54 35 Q54 41 47 48 L47 58"/><path d="M10 23 Q15 30 20 25 L20 14 M20 25 Q24 32 31 26 L31 11 M31 26 Q38 31 42 25 L42 13 M42 25 Q47 31 54 23 M13 38 Q9 30 18 29 L37 29 Q41 38 25 39 L20 44 M25 49 Q35 51 43 48"/></g></svg>`;
-  if (key === "eight") return `<svg viewBox="0 0 192 194" aria-hidden="true">${eightHands(false)}</svg>`;
+  if (key === "eight") return `<img src="${artSrc("eightGrip.svg")}" alt="" />`;
   if (handMarks[key])
     return `<svg aria-hidden="true" viewBox="27 0 235 300">${key === "dorsal" ? dorsal : hand}${mark(handMarks[key])}</svg>`;
   return `<svg aria-hidden="true" viewBox="0 0 64 64"><path d="${signs[key]}" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

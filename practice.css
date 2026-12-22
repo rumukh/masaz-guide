@@ -1,38 +1,11 @@
 .sketch {
   display: block;
   width: 100%;
+  height: auto;
   background: linear-gradient(140deg, #f4f7ed, #e4efe8);
   border-radius: 13px;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-width: 1.7;
+  object-fit: contain;
   overflow: hidden;
-}
-.sketch .body-shape {
-  fill: #f7dfc2;
-  stroke: #af7f62;
-}
-.sketch .crease {
-  stroke: #c59774;
-  stroke-width: 1.35;
-  fill: none;
-}
-.sketch .clay {
-  stroke: #864629;
-  fill: #f5a173;
-}
-.sketch .sea {
-  stroke: #245c55;
-  fill: #88c9be;
-}
-.sketch .detail {
-  fill: none;
-  stroke-width: 1.25;
-}
-.sketch .pointer {
-  stroke: #093f44;
-  stroke-width: 3;
-  fill: none;
 }
 #show-study {
   margin-left: auto;
@@ -281,8 +254,7 @@ body:has(dialog[open]) {
 .zoom-pair .sketch {
   width: 100%;
   height: auto;
-  aspect-ratio: 210/144;
-  stroke: unset;
+  aspect-ratio: 380/197;
 }
 @media print {
   .overline {
@@ -368,10 +340,6 @@ body:has(dialog[open]) {
   color: #16594f;
   font-size: 13px;
   font-weight: 600;
-}
-.sketch .second-hand .clay {
-  fill: #88c9be;
-  stroke: #245c55;
 }
 @media (max-width: 420px) {
   .book-note {
@@ -697,12 +665,6 @@ body:has(dialog[open]) {
   width: 100%;
   aspect-ratio: auto;
   background: #f4f3ec;
-}
-.contact-three .skin {
-  stroke-width: 4;
-}
-.contact-three .line {
-  stroke-width: 3;
 }
 #study .contact-three .sketch {
   height: 165px;
@@ -1081,5 +1043,25 @@ body:has(dialog[open]) {
 @media print {
   .twist-demo .twist-still {
     height: 101px;
+  }
+}
+.pair.hands .sketch {
+  aspect-ratio: 240/197;
+}
+.pinch {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 8px auto 0;
+  background: #edf4ec;
+  border-radius: 14px;
+}
+#study:has(.large-pair) {
+  width: min(1040px, 96vw);
+}
+@media screen and (max-width: 520px) {
+  .pair:not(.hands) {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

@@ -101,7 +101,7 @@ document.addEventListener("click", (e) => {
 });
 function scapulaContact(i) {
   const s = scapulaSteps[i];
-  return `<div style="--tone:${s.color}"><svg aria-hidden="true" viewBox="22 0 248 300" class="sketch">${hand}<path d="${handMarks[s.icon]}" stroke="${s.color}" fill="${s.color}" stroke-width="5"/></svg><strong>${i + 1} · ${s.name}</strong><span>${s.where}</span></div>`;
+  return `<div style="--tone:${s.color}">${picture("scapula" + (i + 1))}<strong>${i + 1} · ${s.name}</strong><span>${s.where}</span></div>`;
 }
 function scapulaTriplet() {
   return `<div class="contact-three">${[0, 1, 2].map(scapulaContact).join("")}</div>`;
