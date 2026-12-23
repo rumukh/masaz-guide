@@ -1,6 +1,6 @@
 // Оригинальные учебные схемы. Вся геометрия статична; стрелки — только явно названные направления.
 // Рисунки с руками лежат в art/ отдельными файлами. Цифра в конце имени — фаза.
-const artSrc = (file) => `art/${file}?v=hands1`;
+const artSrc = (file) => `art/${file}?v=hands2`;
 const picture = (name, alt = "", kind = "") =>
   `<img class="sketch ${kind}" src="${artSrc(name + ".svg")}" alt="${alt}" width="380" height="197" />`;
 const shape = (d, c = "line") => `<path class="${c}" d="${d}"/>`;
